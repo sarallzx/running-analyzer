@@ -35,7 +35,7 @@
 
 ### 在线使用
 
-直接访问：**https://[你的用户名].github.io/running-analyzer/**
+直接访问：**https://sarallzx.github.io/running-analyzer/**
 
 ### 本地使用
 
