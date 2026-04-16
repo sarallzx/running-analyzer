@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>女性跑步数据标准区间 | 参考表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FAFAFA;
+      --text: #1A1A1A;
+      --text-secondary: #666666;
+      --border: #E5E5E5;
+      --accent: #2D2D2D;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --error: #EF4444;
+      --lime: #84CC16;
+      --purple: #8B5CF6;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    header {
+      margin-bottom: 48px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .intro {
+      background: white;
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .intro strong {
+      color: var(--text);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 48px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 24px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .highlight {
+      background: #FFF9E6;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #F5F5F5;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    tr:hover {
+      background: #FAFAFA;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .tag-excellent {
+      background: #DCFCE7;
+      color: #166534;
+    }
+
+    .tag-good {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .tag-medium {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .tag-bad {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .tip-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+
+    .tip-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .tip-box ul {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .tip-box li {
+      margin-bottom: 6px;
+    }
+
+    .template-box {
+      background: #1A1A1A;
+      color: #E5E5E5;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0 24px;
+      font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+
+    .template-box p {
+      margin-bottom: 8px;
+    }
+
+    .template-box table {
+      color: #E5E5E5;
+    }
+
+    .template-box th, .template-box td {
+      border-color: #333;
+    }
+
+    .template-box th {
+      background: #2A2A2A;
+      color: #999;
+    }
+
+    .relation-box {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin: 16px 0;
+      font-family: monospace;
+      font-size: 13px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .sources {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 48px;
+      font-size: 13px;
+    }
+
+    .sources ul {
+      margin: 12px 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+    }
+
+    .sources li {
+      margin-bottom: 8px;
+    }
+
+    .warning {
+      background: #FEF3C7;
+      border-left: 3px solid var(--warning);
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .footer {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .toc {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .toc ul {
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .toc li {
+      margin-bottom: 8px;
+    }
+
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      table { font-size: 12px; }
+      th, td { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>女性跑步数据标准区间参考表</h1>
+      <div class="intro">
+        <p><strong>适用人群：</strong>身高 160-170cm，年龄 20-30岁 女性</p>
+        <p style="margin-bottom:0">📌 说明：以下数据为参考区间，实际表现受训练水平、身体条件、配速目标等因素影响</p>
+      </div>
+    </header>
+
+    <nav class="toc">
+      <div class="toc-title">目录</div>
+      <ul>
+        <li><a href="#cadence">1. 步频</a></li>
+        <li><a href="#vertical-oscillation">2. 垂直振幅</a></li>
+        <li><a href="#ground-contact">3. 触地时间</a></li>
+        <li><a href="#pace">4. 配速</a></li>
+        <li><a href="#heart-rate">5. 心率区间</a></li>
+        <li><a href="#comprehensive">6. 综合评价对照表</a></li>
+        <li><a href="#height">7. 身高段微调建议</a></li>
+        <li><a href="#efficiency">8. 跑步效率指标</a></li>
+        <li><a href="#relation">9. 指标关联分析</a></li>
+        <li><a href="#watch">10. 主流手表数据对照</a></li>
+        <li><a href="#sources">11. 数据来源</a></li>
+      </ul>
+    </nav>
+
+    <section id="cadence">
+      <h2>1. 步频（Cadence / SPM）</h2>
+      <p><strong>定义：</strong>每分钟脚步着地次数</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>等级</th>
+            <th>步频范围</th>
+            <th>评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>入门</td>
+            <td>150-165 SPM</td>
+            <td>正常步行/慢跑</td>
+          </tr>
+          <tr>
+            <td>达标</td>
+            <td>165-175 SPM</td>
+            <td>基础跑步能力</td>
+          </tr>
+          <tr>
+            <td>良好</td>
+            <td>175-185 SPM</td>
+            <td><span class="tag tag-good">推荐经济步频</span></td>
+          </tr>
+          <tr>
+            <td>优秀</td>
+            <td>185-195 SPM</td>
+            <td>高效跑者</td>
+          </tr>
+          <tr>
+            <td>精英</td>
+            <td>>195 SPM</td>
+            <td>进阶/冲刺</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 小贴士</div>
+        <ul>
+          <li><strong>最佳步频建议：</strong>170-185 SPM 是大多数中长跑女性的黄金区间</li>
+          <li>步频与身高关系：身材娇小者适当提高步频可提升效率</li>
+          <li>过高步频（>200）可能导致肌肉疲劳，需循序渐进</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="vertical-oscillation">
+      <h2>2. 垂直振幅（Vertical Oscillation）</h2>
+      <p><strong>定义：</strong>跑步时身体重心的垂直起伏幅度，越小越节能</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>等级</th>
+            <th>振幅范围</th>
+            <th>评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-excellent">优秀</span></td>
+            <td><4 cm</td>
+            <td>精英跑者水平</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-good">良好</span></td>
+            <td>4-6 cm</td>
+            <td>高效节能</td>
+          </tr>
+          <tr>
+            <td>中等</td>
+            <td>6-8 cm</td>
+            <td>普通跑者</td>
+          </tr>
+          <tr>
+            <td>较差</td>
+            <td>8-10 cm</td>
+            <td>需改善跑姿</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-bad">欠佳</span></td>
+            <td>>10 cm</td>
+            <td>弹跳过大，能量浪费</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 小贴士</div>
+        <ul>
+          <li>垂直振幅越小，说明跑步越「平稳」</li>
+          <li>专业跑者通常 <5cm</li>
+          <li>可通过加强核心力量、缩短步幅改善</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ground-contact">
+      <h2>3. 触地时间（Ground Contact Time）</h2>
+      <p><strong>定义：</strong>单脚接触地面的时间（毫秒），越短说明腿部反应越快</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>等级</th>
+            <th>触地时间</th>
+            <th>评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-excellent">优秀</span></td>
+            <td><200 ms</td>
+            <td>精英水平</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-good">良好</span></td>
+            <td>200-240 ms</td>
+            <td>进阶跑者</td>
+          </tr>
+          <tr>
+            <td>中等</td>
+            <td>240-280 ms</td>
+            <td>业余跑者</td>
+          </tr>
+          <tr>
+            <td>初级</td>
+            <td>280-320 ms</td>
+            <td>入门阶段</td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-bad">需改善</span></td>
+            <td>>320 ms</td>
+            <td>步态偏慢</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 小贴士</div>
+        <ul>
+          <li>触地时间与步频呈负相关：步频越高，触地时间越短</li>
+          <li>前掌跑法通常触地时间更短</li>
+          <li>进阶目标：逐步将触地时间控制在 220-250ms</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pace">
+      <h2>4. 配速（Pace）</h2>
+      <p><strong>定义：</strong>每公里用时（分钟:秒），数值越小跑得越快</p>
+
+      <h3>依据训练水平分层</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>训练水平</th>
+            <th>5公里配速</th>
+            <th>10公里配速</th>
+            <th>半马配速</th>
+            <th>全马配速</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>初级跑者</td>
+            <td>7:00-8:00</td>
+            <td>7:20-8:30</td>
+            <td>7:30-8:45</td>
+            <td>7:45-9:00</td>
+          </tr>
+          <tr>
+            <td>业余进阶</td>
+            <td>6:00-7:00</td>
+            <td>6:15-7:15</td>
+            <td>6:20-7:20</td>
+            <td>6:30-7:30</td>
+          </tr>
+          <tr>
+            <td>中级跑者</td>
+            <td>5:30-6:00</td>
+            <td>5:40-6:10</td>
+            <td>5:45-6:15</td>
+            <td>5:50-6:20</td>
+          </tr>
+          <tr>
+            <td>进阶跑者</td>
+            <td>5:00-5:30</td>
+            <td>5:10-5:40</td>
+            <td>5:15-5:45</td>
+            <td>5:20-5:50</td>
+          </tr>
+          <tr>
+            <td>优秀水平</td>
+            <td>4:30-5:00</td>
+            <td>4:40-5:10</td>
+            <td>4:45-5:15</td>
+            <td>4:50-5:20</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 小贴士</div>
+        <ul>
+          <li>配速因人而异，切勿盲目攀比</li>
+          <li>日常训练配速应比比赛配速慢 30-60秒/公里</li>
+          <li>LSD训练配速可参考：6:00-7:30（根据个人水平调整）</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="heart-rate">
+      <h2>5. 心率区间（Heart Rate Zones）</h2>
+      <p><strong>计算基础：</strong></p>
+      <ul style="margin: 8px 0 16px 20px; font-size: 14px;">
+        <li>最大心率 ≈ 220 - 年龄（女性约 190 bpm）</li>
+        <li>静息心率因人而异（正常范围 60-100 bpm）</li>
+      </ul>
+
+      <h3>心率区间划分（基于最大心率%）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>区间</th>
+            <th>心率范围（%）</th>
+            <th>心率（估算）</th>
+            <th>训练效果</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Z1 轻松跑</td>
+            <td>50-60%</td>
+            <td>95-115 bpm</td>
+            <td>热身/恢复</td>
+          </tr>
+          <tr>
+            <td>Z2 有氧耐力</td>
+            <td>60-70%</td>
+            <td>115-135 bpm</td>
+            <td><span class="tag tag-good">基础耐力</span></td>
+          </tr>
+          <tr>
+            <td>Z3 节奏跑</td>
+            <td>70-80%</td>
+            <td>135-155 bpm</td>
+            <td>提升有氧能力</td>
+          </tr>
+          <tr>
+            <td>Z4 阈值跑</td>
+            <td>80-90%</td>
+            <td>155-170 bpm</td>
+            <td>乳酸阈值训练</td>
+          </tr>
+          <tr>
+            <td>Z5 冲刺/间歇</td>
+            <td>90-100%</td>
+            <td>170-190 bpm</td>
+            <td>无氧能力</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 小贴士</div>
+        <ul>
+          <li><strong>减肥/健康跑：</strong>建议保持在 Z1-Z2 区间</li>
+          <li><strong>耐力训练：</strong>70-80% 训练时间在 Z2</li>
+          <li><strong>配速心率对应：</strong>相同配速下心率逐渐下降说明体能提升</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="comprehensive">
+      <h2>6. 综合评价对照表</h2>
+
+      <h3>初阶跑者（跑步经验 <1年）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>入门标准</th>
+            <th>达标标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>步频</td><td>≥160 SPM</td><td>≥170 SPM</td></tr>
+          <tr><td>垂直振幅</td><td><10 cm</td><td><8 cm</td></tr>
+          <tr><td>触地时间</td><td><350 ms</td><td><300 ms</td></tr>
+          <tr><td>5K配速</td><td><8:30/km</td><td><7:30/km</td></tr>
+          <tr><td>训练心率</td><td>Z1-Z2</td><td>Z2为主</td></tr>
+        </tbody>
+      </table>
+
+      <h3>进阶跑者（跑步经验 1-3年）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>达标标准</th>
+            <th>优秀标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>步频</td><td>≥175 SPM</td><td>≥185 SPM</td></tr>
+          <tr><td>垂直振幅</td><td><6 cm</td><td><5 cm</td></tr>
+          <tr><td>触地时间</td><td><260 ms</td><td><230 ms</td></tr>
+          <tr><td>5K配速</td><td><6:00/km</td><td><5:15/km</td></tr>
+          <tr><td>训练心率</td><td>Z2为主+间歇</td><td>Z2+节奏组合</td></tr>
+        </tbody>
+      </table>
+
+      <h3>高阶/竞赛跑者（跑步经验 >3年）</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>优秀标准</th>
+            <th>精英标准</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>步频</td><td>≥185 SPM</td><td>≥190 SPM</td></tr>
+          <tr><td>垂直振幅</td><td><5 cm</td><td><4 cm</td></tr>
+          <tr><td>触地时间</td><td><220 ms</td><td><200 ms</td></tr>
+          <tr><td>5K配速</td><td><5:00/km</td><td><4:30/km</td></tr>
+          <tr><td>训练心率</td><td>分层训练</td><td>精准心率控制</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="height">
+      <h2>7. 身高段微调建议（160-170cm女性）</h2>
+
+      <h3>步频与身高关系</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>身高区间</th>
+            <th>建议步频</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>160-163cm</td><td>175-188 SPM</td><td>身材较小，适当提高步频</td></tr>
+          <tr><td>163-166cm</td><td>172-185 SPM</td><td>中等身材，标准区间</td></tr>
+          <tr><td>166-170cm</td><td>170-182 SPM</td><td>偏高身材，可适当降低步频</td></tr>
+        </tbody>
+      </table>
+
+      <h3>配速与身高关系</h3>
+      <p>身高较高者步幅通常更大，在相同步频下配速会更快。但配速主要还是取决于心肺能力和肌肉力量，身高只是影响因素之一。</p>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 小贴士</div>
+        <ul>
+          <li>身材娇小不是跑得慢的理由，很多精英跑者身高不足160cm</li>
+          <li>关注步频而非步幅，缩短步幅、提高步频是改善效率的关键</li>
+          <li>身高165cm以上的跑者，注意落地时膝盖不要超过脚尖</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="efficiency">
+      <h2>8. 跑步效率指标</h2>
+
+      <h3>跑步功率（Running Power）</h3>
+      <p>部分运动手表支持实时跑步功率监测：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>等级</th>
+            <th>功率范围（w/kg）</th>
+            <th>评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>恢复跑</td><td><2.5 w/kg</td><td>轻松跑/热身</td></tr>
+          <tr><td>有氧跑</td><td>2.5-3.5 w/kg</td><td>Z2训练区间</td></tr>
+          <tr><td>节奏跑</td><td>3.5-4.5 w/kg</td><td>Z3训练区间</td></tr>
+          <tr><td>阈值跑</td><td>4.5-5.5 w/kg</td><td>Z4训练区间</td></tr>
+          <tr><td>间歇/冲刺</td><td>>5.5 w/kg</td><td>Z5高强度</td></tr>
+        </tbody>
+      </table>
+
+      <h3>跑步指数（Running Index）</h3>
+      <p>Garmin等手表提供的综合跑步效率指标：</p>
+      <table>
+        <thead>
+          <tr>
+            <th>跑步指数</th>
+            <th>评价</th>
+            <th>相当于马拉松水平</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><30</td><td>入门</td><td>5:30+</td></tr>
+          <tr><td>30-40</td><td>一般</td><td>4:30-5:30</td></tr>
+          <tr><td>40-50</td><td>良好</td><td>3:30-4:30</td></tr>
+          <tr><td>50-60</td><td>优秀</td><td>3:00-3:30</td></tr>
+          <tr><td>>60</td><td>精英</td><td><3:00</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="relation">
+      <h2>9. 各数据指标关联分析</h2>
+
+      <h3>指标关系图</h3>
+      <div class="relation-box">步频 ↑  ←→  触地时间 ↓  ←→  垂直振幅 ↓  ←→  跑步效率 ↑
+   ↑                                               ↓
+   └───────────────────────────────────────────────┘
+                    配速提升</div>
+
+      <div class="tip-box">
+        <div class="tip-title">💡 关键洞察</div>
+        <ul>
+          <li><strong>步频与触地时间负相关</strong>
+            <ul>
+              <li>步频180 SPM ≈ 触地时间 220-250 ms</li>
+              <li>步频170 SPM ≈ 触地时间 250-280 ms</li>
+            </ul>
+          </li>
+          <li><strong>垂直振幅与配速正相关</strong>
+            <ul>
+              <li>慢跑时垂直振幅通常 6-10cm</li>
+              <li>竞速时可降至 4-6cm</li>
+              <li>精英跑者 <4cm</li>
+            </ul>
+          </li>
+          <li><strong>心率与配速的"甜区"</strong>
+            <ul>
+              <li>日常训练：心率在 Z2 区间，配速稍慢于比赛配速</li>
+              <li>阈值训练：心率在 Z4 区间</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="watch">
+      <h2>10. 主流手表数据对照</h2>
+
+      <h3>Garmin（佳明）系列</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>显示名称</th>
+            <th>单位</th>
+            <th>数据位置</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>步频</td><td>Cadence</td><td>SPM</td><td>实时+历史</td></tr>
+          <tr><td>垂直振幅</td><td>Vertical Oscillation</td><td>cm</td><td>跑步动态页面</td></tr>
+          <tr><td>触地时间</td><td>Ground Contact Time</td><td>ms</td><td>跑步动态页面</td></tr>
+          <tr><td>触地时间平衡</td><td>GCT Balance</td><td>%</td><td>左右脚对比</td></tr>
+          <tr><td>跑步功率</td><td>Running Power</td><td>w/kg</td><td>需搭配配件</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Apple Watch</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>显示名称</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>步频</td><td>步调</td><td>平均值</td></tr>
+          <tr><td>跑步功率</td><td>—</td><td>需第三方APP</td></tr>
+        </tbody>
+      </table>
+
+      <h3>华为/荣耀手表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>指标</th>
+            <th>显示名称</th>
+            <th>单位</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>步频</td><td>步频</td><td>SPM</td></tr>
+          <tr><td>触地时间</td><td>触地时间</td><td>ms</td></tr>
+          <tr><td>腾空时间</td><td>腾空时间</td><td>ms</td></tr>
+          <tr><td>垂直幅度</td><td>垂直幅度</td><td>cm</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sources">
+      <h2>11. 数据来源说明</h2>
+      <div class="sources">
+        <p>以下数据参考自：</p>
+        <ul>
+          <li>跑步运动学研究文献</li>
+          <li>主流运动手表/APP数据（Garmin、佳明、华为等）</li>
+          <li>马拉松运动标准评级体系</li>
+          <li>小红书专业跑步博主分享</li>
+        </ul>
+        <div class="warning">
+          ⚠️ 个体差异较大，数据仅供参考，建议结合自身感受调整
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>📝 最后更新：2026年4月</p>
+      <p style="margin-top: 8px;"><a href="index.html" style="color: inherit;">← 返回跑步数据分析师</a></p>
+    </footer>
+  </div>
+</body>
+</html>

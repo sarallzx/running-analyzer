@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跑步数据分析师 | 女性标准区间</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #FAFAFA;
+      --text: #1A1A1A;
+      --text-secondary: #666666;
+      --border: #E5E5E5;
+      --accent: #2D2D2D;
+      --accent-hover: #1A1A1A;
+      --success: #22C55E;
+      --warning: #F59E0B;
+      --error: #EF4444;
+      --lime: #84CC16;
+      --purple: #8B5CF6;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .logo {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .input-section {
+      margin-bottom: 32px;
+    }
+
+    .input-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      padding: 20px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.7;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      resize: vertical;
+      transition: border-color 0.2s ease;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    textarea::placeholder {
+      color: #AAAAAA;
+    }
+
+    .btn-analyze {
+      width: 100%;
+      padding: 16px 32px;
+      margin-top: 24px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .btn-analyze:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-analyze:active {
+      transform: scale(0.98);
+    }
+
+    .results {
+      display: none;
+    }
+
+    .results.visible {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .result-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* 综合评分 */
+    .overall-score {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(135deg, var(--bg) 0%, #F5F5F5 100%);
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .overall-score .score {
+      font-size: 56px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .overall-score .label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .overall-score .hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      opacity: 0.7;
+    }
+
+    /* 可视化仪表盘 */
+    .gauge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 540px) {
+      .gauge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .gauge-item {
+      padding: 16px;
+      background: var(--bg);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .gauge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+
+    .gauge-name-wrapper {
+      position: relative;
+      cursor: help;
+    }
+
+    .gauge-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 1px dashed var(--text-secondary);
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      width: 220px;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .tooltip.active {
+      display: block;
+    }
+
+    .tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--accent);
+    }
+
+    /* 移动端样式 */
+    @media (max-width: 540px) {
+      .tooltip {
+        left: 0;
+        transform: none;
+        bottom: auto;
+        top: calc(100% + 8px);
+        position: absolute;
+        width: 100%;
+        min-width: 200px;
+      }
+      .tooltip.active {
+        display: block;
+      }
+    }
+
+    .tooltip h4 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tooltip p {
+      margin-bottom: 8px;
+    }
+
+    .tooltip ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .tooltip li {
+      margin-bottom: 4px;
+    }
+
+    .tooltip .tip-zone {
+      font-weight: 500;
+    }
+
+    .tooltip .tip-bad { color: #FCA5A5; }
+    .tooltip .tip-medium { color: #FDE68A; }
+    .tooltip .tip-good { color: #BEF264; }
+    .tooltip .tip-best { color: #86EFAC; }
+
+    .gauge-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .gauge-unit {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      margin-left: 4px;
+    }
+
+    .gauge-bar {
+      position: relative;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: visible;
+      margin-bottom: 8px;
+    }
+
+    .gauge-segment {
+      position: absolute;
+      height: 100%;
+    }
+
+    .gauge-segment.zone-bad { left: 0; width: 25%; background: #FECACA; border-radius: 4px 0 0 4px; }
+    .gauge-segment.zone-low { left: 25%; width: 25%; background: #FDE68A; }
+    .gauge-segment.zone-good { left: 50%; width: 25%; background: #BEF264; }
+    .gauge-segment.zone-best { left: 75%; width: 25%; background: #86EFAC; border-radius: 0 4px 4px 0; }
+
+    /* 区间边界线 */
+    .gauge-boundary {
+      position: absolute;
+      top: -4px;
+      width: 2px;
+      height: 16px;
+      background: rgba(0,0,0,0.2);
+      transform: translateX(-50%);
+    }
+
+    .gauge-boundary::after {
+      content: attr(data-value);
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 9px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .gauge-marker {
+      position: absolute;
+      top: -4px;
+      width: 16px;
+      height: 16px;
+      background: var(--accent);
+      border: 3px solid white;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      transition: left 0.6s ease;
+      z-index: 10;
+    }
+
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    .gauge-result {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .gauge-result.excellent { background: #DCFCE7; color: #166534; }
+    .gauge-result.good { background: #ECFCC5; color: #4D7C0F; }
+    .gauge-result.medium { background: #FEF3C7; color: #92400E; }
+    .gauge-result.needs-work { background: #FEE2E2; color: #991B1B; }
+
+    /* 全宽仪表盘 */
+    .gauge-full {
+      grid-column: 1 / -1;
+    }
+
+    /* 参考文档下载 */
+    .reference-doc {
+      margin-top: 24px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #F5F5F5 0%, #EBEBEB 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .reference-doc-info {
+      flex: 1;
+    }
+
+    .reference-doc h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .reference-doc p {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .reference-doc a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .reference-doc a:hover {
+      background: var(--accent-hover);
+    }
+
+    @media (max-width: 540px) {
+      .reference-doc {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* 训练建议 */
+    .suggestion-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .suggestion-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .suggestion-priority {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .suggestion-priority.p2 { background: var(--purple); }
+    .suggestion-priority.p3 { background: var(--lime); color: var(--text); }
+
+    .suggestion-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .suggestion-content {
+      padding-left: 40px;
+    }
+
+    .suggestion-section {
+      margin-bottom: 12px;
+    }
+
+    .suggestion-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .suggestion-section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .suggestion-section-text {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .suggestion-section-text strong {
+      color: var(--accent);
+    }
+
+    .suggestion-encourage {
+      font-size: 13px;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    /* 页脚 */
+    footer {
+      text-align: center;
+      padding: 48px 0;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    .example-format {
+      margin-top: 16px;
+      padding: 16px;
+      background: #F5F5F5;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .example-format summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .example-format pre {
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-family: inherit;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+    }
+
+    .no-data-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 40px 16px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .result-card {
+        padding: 20px;
+      }
+
+      .suggestion-content {
+        padding-left: 0;
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">🏃‍♀️</div>
+      <h1>跑步数据分析师</h1>
+      <p class="subtitle">粘贴数据 · 分析对比 · 获取建议</p>
+    </header>
+
+    <section class="input-section">
+      <label class="input-label">输入你的跑步数据</label>
+      <textarea id="inputData" placeholder="粘贴 Apple Watch 跑步数据文字记录...
+
+例如：
+步频 158 步/分钟
+垂直振幅 10.4 厘米
+触地时间 265 毫秒
+步幅 0.8 米
+配速 9'38"/公里
+平均心率 140 次/分钟
+动态 328 千卡"></textarea>
+
+      <details class="example-format">
+        <summary>支持的数据格式示例</summary>
+        <pre>步频: 175 步/分钟
+垂直振幅: 6.5 cm
+触地时间: 240 ms
+步幅: 1.0 米
+配速: 5'30"/公里
+平均心率: 142 bpm
+动态: 420 千卡</pre>
+      </details>
+
+      <button class="btn-analyze" id="analyzeBtn" onclick="analyzeData()">
+        开始分析
+      </button>
+    </section>
+
+    <section class="results" id="results"></section>
+
+    <footer>
+      <p>数据仅供参考</p>
+      <p>建议结合身体感受调整训练计划</p>
+    </footer>
+  </div>
+
+  <script>
+    // 指标介绍 Tooltip 内容
+    const METRIC_INFO = {
+      cadence: {
+        title: '步频 (Cadence)',
+        desc: '每分钟脚步着地次数，是跑步效率的关键指标。',
+        zones: [
+          '<span class="tip-bad">待提升</span>：<150 SPM',
+          '<span class="tip-medium">中等</span>：165-175 SPM',
+          '<span class="tip-good">良好</span>：175-185 SPM',
+          '<span class="tip-best">优秀</span>：>185 SPM'
+        ]
+      },
+      verticalOscillation: {
+        title: '垂直振幅',
+        desc: '跑步时身体重心的垂直起伏幅度，越小越节能。',
+        zones: [
+          '<span class="tip-bad">待提升</span>：>9 cm',
+          '<span class="tip-medium">中等</span>：7-9 cm',
+          '<span class="tip-good">良好</span>：5-7 cm',
+          '<span class="tip-best">优秀</span>：<5 cm'
+        ]
+      },
+      groundContact: {
+        title: '触地时间',
+        desc: '单脚接触地面的时间，越短说明腿部反应越快。',
+        zones: [
+          '<span class="tip-bad">待提升</span>：>270 ms',
+          '<span class="tip-medium">中等</span>：240-270 ms',
+          '<span class="tip-good">良好</span>：210-240 ms',
+          '<span class="tip-best">优秀</span>：<210 ms'
+        ]
+      },
+      strideLength: {
+        title: '步幅',
+        desc: '每步的距离，与步频共同决定配速。',
+        zones: [
+          '<span class="tip-bad">待提升</span>：<0.7 m',
+          '<span class="tip-medium">中等</span>：0.7-0.9 m',
+          '<span class="tip-good">良好</span>：0.9-1.1 m',
+          '<span class="tip-best">优秀</span>：>1.1 m'
+        ]
+      },
+      pace: {
+        title: '配速',
+        desc: '每公里用时，数值越小跑得越快。',
+        zones: [
+          '<span class="tip-bad">待提升</span>：>7:30',
+          '<span class="tip-medium">中等</span>：6:30-7:30',
+          '<span class="tip-good">良好</span>：5:30-6:30',
+          '<span class="tip-best">优秀</span>：<5:30'
+        ]
+      },
+      heartRate: {
+        title: '平均心率',
+        desc: '训练时心率的平均值，反映运动强度。',
+        zones: [
+          '<span class="tip-good">Z1恢复</span>：100-130 bpm',
+          '<span class="tip-best">Z2燃脂</span>：130-150 bpm',
+          '<span class="tip-medium">Z3耐力</span>：150-165 bpm',
+          '<span class="tip-bad">Z4+/间歇</span>：>165 bpm'
+        ]
+      },
+      power: {
+        title: '平均功率',
+        desc: '跑步时的输出功率，反映体能输出能力。',
+        zones: [
+          '<span class="tip-bad">待提升</span>：<2.5 w/kg',
+          '<span class="tip-medium">中等</span>：2.5-3.5 w/kg',
+          '<span class="tip-good">良好</span>：3.5-4.5 w/kg',
+          '<span class="tip-best">优秀</span>：>4.5 w/kg'
+        ]
+      }
+    };
+
+    // 女性跑步数据标准区间
+    const STANDARDS = {
+      cadence: {
+        name: '步频',
+        unit: 'SPM',
+        reverse: false,
+        min: 150,
+        max: 200,
+        zones: [
+          { min: 150, max: 165, label: '待提升', class: 'needs-work' },
+          { min: 165, max: 175, label: '中等', class: 'medium' },
+          { min: 175, max: 185, label: '良好', class: 'good' },
+          { min: 185, max: 200, label: '优秀', class: 'excellent' }
+        ],
+        boundaries: [165, 175, 185]
+      },
+      verticalOscillation: {
+        name: '垂直振幅',
+        unit: 'cm',
+        reverse: true,
+        min: 3,
+        max: 13,
+        zones: [
+          { min: 9, max: 13, label: '待提升', class: 'needs-work' },
+          { min: 7, max: 9, label: '中等', class: 'medium' },
+          { min: 5, max: 7, label: '良好', class: 'good' },
+          { min: 3, max: 5, label: '优秀', class: 'excellent' }
+        ],
+        boundaries: [9, 7, 5]
+      },
+      groundContact: {
+        name: '触地时间',
+        unit: 'ms',
+        reverse: true,
+        min: 180,
+        max: 320,
+        zones: [
+          { min: 270, max: 320, label: '待提升', class: 'needs-work' },
+          { min: 240, max: 270, label: '中等', class: 'medium' },
+          { min: 210, max: 240, label: '良好', class: 'good' },
+          { min: 180, max: 210, label: '优秀', class: 'excellent' }
+        ],
+        boundaries: [270, 240, 210]
+      },
+      strideLength: {
+        name: '步幅',
+        unit: 'm',
+        reverse: false,
+        min: 0.5,
+        max: 1.3,
+        zones: [
+          { min: 0.5, max: 0.7, label: '待提升', class: 'needs-work' },
+          { min: 0.7, max: 0.9, label: '中等', class: 'medium' },
+          { min: 0.9, max: 1.1, label: '良好', class: 'good' },
+          { min: 1.1, max: 1.3, label: '优秀', class: 'excellent' }
+        ],
+        boundaries: [0.7, 0.9, 1.1]
+      },
+      pace: {
+        name: '配速',
+        unit: 'min/km',
+        reverse: true,
+        min: 4.5,
+        max: 10,
+        zones: [
+          { min: 7.5, max: 10, label: '待提升', class: 'needs-work' },
+          { min: 6.5, max: 7.5, label: '中等', class: 'medium' },
+          { min: 5.5, max: 6.5, label: '良好', class: 'good' },
+          { min: 4.5, max: 5.5, label: '优秀', class: 'excellent' }
+        ],
+        boundaries: [7.5, 6.5, 5.5]
+      },
+      heartRate: {
+        name: '平均心率',
+        unit: 'bpm',
+        reverse: false,
+        min: 100,
+        max: 190,
+        zones: [
+          { min: 100, max: 130, label: 'Z1恢复', class: 'good' },
+          { min: 130, max: 150, label: 'Z2燃脂', class: 'excellent' },
+          { min: 150, max: 165, label: 'Z3耐力', class: 'medium' },
+          { min: 165, max: 190, label: 'Z4+/间歇', class: 'needs-work' }
+        ],
+        boundaries: [130, 150, 165]
+      },
+      power: {
+        name: '平均功率',
+        unit: 'w/kg',
+        reverse: false,
+        min: 1.5,
+        max: 6,
+        zones: [
+          { min: 1.5, max: 2.5, label: '待提升', class: 'needs-work' },
+          { min: 2.5, max: 3.5, label: '中等', class: 'medium' },
+          { min: 3.5, max: 4.5, label: '良好', class: 'good' },
+          { min: 4.5, max: 6, label: '优秀', class: 'excellent' }
+        ],
+        boundaries: [2.5, 3.5, 4.5]
+      }
+    };
+
+    // 训练建议库
+    const SUGGESTIONS = {
+      cadence: {
+        low: {
+          target: '将步频提升至 170-180 SPM',
+          example: '使用节拍器APP（如Metronome），设置170 BPM，跟随节奏跑步。每次训练专注10-15分钟，逐步延长。也可以选择170 BPM的动感音乐，边听边跑更有趣。',
+          encourage: '步频是可以训练的！每分钟多跑几步，身体会越来越轻盈 🏃‍♀️'
+        },
+        medium: {
+          target: '向 180 SPM 迈进',
+          example: '在日常慢跑中加入「快节奏片段」：每跑3分钟舒适配速，然后用更高步频跑1分钟。重复4-6次，逐步提高快速片段的比例。',
+          encourage: '你已经比很多人做得好啦，继续保持这个节奏 💪'
+        },
+        good: {
+          target: '稳定在 180 SPM',
+          example: '保持当前训练节奏即可。建议每周至少一次专注步频的练习，帮助身体形成肌肉记忆。',
+          encourage: '很棒！步频已经非常高效了 🌟'
+        }
+      },
+      verticalOscillation: {
+        high: {
+          target: '降低垂直振幅至 8cm 以下',
+          example: '1）跑步时想象头上顶着本书，保持平稳；2）增加步频、缩短步幅，减少弹跳；3）每天做2分钟平板支撑，加强核心稳定性。',
+          encourage: '垂直振幅高不代表你不够努力，而是身体在适应。坚持练习，你会越跑越稳 ✨'
+        },
+        medium: {
+          target: '优化到 6-7cm 范围',
+          example: '专注「小步快跑」，感受身体上下起伏减小。可以录下自己的跑步视频，观察姿态变化，对比改善。',
+          encourage: '你已经很有意识地在改进，继续加油 🚀'
+        },
+        low: {
+          target: '保持当前状态',
+          example: '你的跑步姿态非常高效！继续保持核心训练，保持稳定性。',
+          encourage: '完美！你的跑步经济性很棒 🏆'
+        }
+      },
+      groundContact: {
+        long: {
+          target: '缩短触地时间至 250ms 以内',
+          example: '尝试「前掌先着地」的跑法（不是踮脚跑），感受脚掌快速离地。也可以做「快速抬腿」练习：原地快速高抬腿30秒，感受腿部节奏。',
+          encourage: '触地时间越短，跑步越「弹」！每次进步一点点 💨'
+        },
+        medium: {
+          target: '进一步缩短至 230-240ms',
+          example: '进行间歇训练：30秒快速跑 + 30秒恢复，重复6-8次。重点感受脚掌快速着地、快速离地的节奏。',
+          encourage: '你的进步空间很大，专注于节奏感会很有帮助 ⏱️'
+        },
+        short: {
+          target: '保持触地时间',
+          example: '触地时间已经很棒了！保持当前的跑步节奏和姿势即可。',
+          encourage: '腿部反应非常迅速，你的天赋很好 🔥'
+        }
+      },
+      pace: {
+        slow: {
+          target: '健康跑配速适合减脂，保持就好',
+          example: '当前配速非常适合打好有氧基础。如果想提升速度，建议每周1次「配速跑」：以略快于日常的速度跑20分钟，感受不同强度。',
+          encourage: '慢跑也是本事！打好基础，速度自然会来 🐢'
+        },
+        medium: {
+          target: '提升至 6:00-6:30/km',
+          example: '每周1次间歇训练：热身后，5分钟配速跑 → 3分钟慢走恢复，重复3-4组。逐步提高配速跑的比例。',
+          encourage: '你在正确的轨道上，每次训练都在进步 🌱'
+        },
+        fast: {
+          target: '保持并享受速度',
+          example: '继续保持当前的训练节奏，注意休息和恢复。',
+          encourage: '速度很赞！记得给身体足够的休息时间 🏃‍♀️'
+        }
+      },
+      heartRate: {
+        z1: {
+          target: '心率偏低，适合恢复/热身',
+          example: '这个心率区间适合热身、冷却或休息日的轻度活动。如果想增加强度，可以适当提高配速。',
+          encourage: '恢复跑也是训练的一部分，让身体充分休息很重要 🌿'
+        },
+        z2: {
+          target: '完美的燃脂区间！',
+          example: 'Z2心率（最大心率的60-70%）是燃脂和提升基础耐力的最佳区间。建议每周70%的训练时间保持在这个区间。',
+          encourage: '选对区间很重要，你在用最聪明的方式跑步！💚'
+        },
+        z3: {
+          target: '有氧耐力训练区',
+          example: 'Z3可以提升有氧能力，但如果主要目标是减脂，建议多在Z2区间训练。这个强度适合每周1-2次。',
+          encourage: '不错的训练强度！注意倾听身体的声音 ❤️'
+        },
+        high: {
+          target: '心率较高，注意控制强度',
+          example: '高心率说明强度较大。如果感觉不适可以放慢配速。可以在恢复日保持这个强度，在训练日适当降低。',
+          encourage: '你的努力值得肯定！适当休息会让下一次训练更有效 🌻'
+        }
+      },
+      strideLength: {
+        short: {
+          target: '步频提升后，步幅会自然改善',
+          example: '不要刻意迈大步，重点放在提高步频。步频提升后，身体会自动找到合适的步幅。专注「小步快跑」而不是「大步前进」。',
+          encourage: '小步也能走很远，而且更安全哦 👣'
+        },
+        medium: {
+          target: '保持并适度增加步幅',
+          example: '步幅已经很合理了。如果想增加，在力量训练后练习爬坡跑，可以自然地增加步幅。',
+          encourage: '你已经找到了平衡 ⚖️'
+        },
+        long: {
+          target: '步幅偏大，注意落地缓冲',
+          example: '大步幅跑步时，确保膝盖在脚尖后方着地，避免过度跨步。可以多做「弓箭步」练习，增强腿部缓冲能力。',
+          encourage: '大步幅是优势，但要注意安全哦 🌟'
+        }
+      }
+    };
+
+    // 解析函数
+    function parseData(text) {
+      const data = {};
+      
+      let match = text.match(/步频[：:\s]*(\d+(?:[至-]\d+)?)/i);
+      if (!match) match = text.match(/(\d+)\s*步[/\s]*(?:分|分钟)/i);
+      if (match) {
+        const val = match[1];
+        data.cadence = parseFloat(val.split(/[至\-]/)[0]);
+      }
+
+      match = text.match(/垂直振幅[：:\s]*(\d+(?:\.\d+)?)/i);
+      if (!match) match = text.match(/垂直?振幅[：:\s]*(\d+(?:\.\d+)?)/i);
+      if (match) data.verticalOscillation = parseFloat(match[1]);
+
+      match = text.match(/触地时间[：:\s]*(\d+(?:\.\d+)?)/i);
+      if (!match) match = text.match(/触地[：:\s]*(\d+(?:\.\d+)?)/i);
+      if (match) data.groundContact = parseFloat(match[1]);
+
+      match = text.match(/步幅[：:\s]*(\d+(?:\.\d+)?)/i);
+      if (match) data.strideLength = parseFloat(match[1]);
+
+      match = text.match(/配速[：:\s]*(\d+)分(\d+)秒/i);
+      if (!match) match = text.match(/配速[：:\s]*(\d+)['′:](\d+)/i);
+      if (!match) match = text.match(/(\d+)分(\d+)秒/);
+      if (match) {
+        const min = parseInt(match[1]);
+        const sec = match[2] ? parseInt(match[2]) : 0;
+        data.pace = min + sec / 60;
+      }
+
+      match = text.match(/心率[^\d]*(\d+)\s*[-–到至]\s*(\d+)/i);
+      if (match) {
+        data.heartRate = Math.round((parseInt(match[1]) + parseInt(match[2])) / 2);
+      }
+      if (!data.heartRate) {
+        match = text.match(/平均?心率[：:\s]*(\d+)/i);
+        if (!match) match = text.match(/心率[：:\s]*(\d+)/i);
+        if (match) data.heartRate = parseInt(match[1]);
+      }
+
+      match = text.match(/平均?功率[：:\s]*(\d+(?:\.\d+)?)/i);
+      if (match) data.power = parseFloat(match[1]);
+
+      match = text.match(/动态[：:\s]*(\d+)/i);
+      if (!match) match = text.match(/(\d+)\s*千卡/i);
+      if (match) data.calories = parseInt(match[1]);
+
+      return data;
+    }
+
+    // 获取区间
+    function getZone(key, value) {
+      const std = STANDARDS[key];
+      if (!std) return null;
+      for (const zone of std.zones) {
+        if (value >= zone.min && value < zone.max) {
+          return zone;
+        }
+      }
+      return std.zones[std.zones.length - 1];
+    }
+
+    // 计算位置
+    function getPosition(key, value) {
+      const std = STANDARDS[key];
+      if (!std) return 50;
+      if (std.reverse) {
+        const range = std.max - std.min;
+        const pos = ((std.max - value) / range) * 100;
+        return Math.max(0, Math.min(100, pos));
+      } else {
+        const range = std.max - std.min;
+        const pos = ((value - std.min) / range) * 100;
+        return Math.max(0, Math.min(100, pos));
+      }
+    }
+
+    // 计算综合评分
+    function calculateScore(parsed) {
+      const weights = {
+        cadence: 25,
+        verticalOscillation: 25,
+        groundContact: 20,
+        pace: 15,
+        heartRate: 10,
+        strideLength: 5
+      };
+
+      let totalScore = 0;
+      let totalWeight = 0;
+
+      for (const key in parsed) {
+        if (weights[key]) {
+          const zone = getZone(key, parsed[key]);
+          if (zone) {
+            let score = 0;
+            if (zone.class === 'excellent') score = 100;
+            else if (zone.class === 'good') score = 75;
+            else if (zone.class === 'medium') score = 50;
+            else score = 25;
+            totalScore += score * weights[key];
+            totalWeight += weights[key];
+          }
+        }
+      }
+
+      return totalWeight > 0 ? Math.round(totalScore / totalWeight) : 0;
+    }
+
+    // 获取建议
+    function getSuggestion(key, level) {
+      const sugg = SUGGESTIONS[key];
+      if (!sugg) return null;
+      if (level === 'high' || level === 'low' || level === 'long' || level === 'short' || level === 'slow') {
+        return sugg[level] || sugg.medium || null;
+      }
+      if (level === 'medium') return sugg.medium || sugg.low || null;
+      if (level === 'good' || level === 'low') return sugg.low || null;
+      if (level === 'excellent' || level === 'short') return sugg.short || sugg.low || null;
+      return sugg.medium || sugg.low || null;
+    }
+
+    // 格式化边界值
+    function formatBoundary(key, value) {
+      const std = STANDARDS[key];
+      if (!std) return value.toString();
+      if (key === 'pace') {
+        return `${Math.floor(value)}'${Math.round((value % 1) * 60)}"`;
+      }
+      if (key === 'strideLength') {
+        return value.toFixed(1);
+      }
+      return Math.round(value).toString();
+    }
+
+    // 保存数据到 sessionStorage（同一会话内保持）
+    function saveAnalysis(input, data) {
+      sessionStorage.setItem('runningAnalysis_input', input);
+      sessionStorage.setItem('runningAnalysis_data', JSON.stringify(data));
+    }
+
+    // 恢复分析结果
+    function restoreAnalysis() {
+      const input = sessionStorage.getItem('runningAnalysis_input');
+      const dataStr = sessionStorage.getItem('runningAnalysis_data');
+      
+      if (input && dataStr) {
+        const data = JSON.parse(dataStr);
+        document.getElementById('inputData').value = input;
+        // 模拟分析完成后的展示
+        setTimeout(() => {
+          renderResults(data);
+        }, 100);
+      }
+    }
+
+    // 保存数据到 sessionStorage
+    function saveAnalysis(input, data) {
+      sessionStorage.setItem('runningAnalysis_input', input);
+      sessionStorage.setItem('runningAnalysis_data', JSON.stringify(data));
+    }
+
+    // 恢复分析结果
+    function restoreAnalysis() {
+      const input = sessionStorage.getItem('runningAnalysis_input');
+      const dataStr = sessionStorage.getItem('runningAnalysis_data');
+      
+      if (input && dataStr) {
+        const data = JSON.parse(dataStr);
+        document.getElementById('inputData').value = input;
+        setTimeout(() => {
+          const resultsEl = document.getElementById('results');
+          resultsEl.innerHTML = buildResultsHtml(data);
+          resultsEl.classList.add('visible');
+        }, 100);
+      }
+    }
+
+    // 构建结果 HTML
+    function buildResultsHtml(data) {
+      const overallScore = calculateScore(data);
+      let html = '';
+
+      // 综合评分
+      html += `
+        <div class="result-card">
+          <div class="overall-score">
+            <div class="score">${overallScore}</div>
+            <div class="label">综合评分</div>
+            <div class="hint">基于步频、振幅、触地时间、配速、心率计算</div>
+          </div>
+        </div>
+      `;
+
+      // 可视化仪表盘
+      html += '<div class="result-card"><h2>📊 数据对比</h2><div class="gauge-grid">';
+
+      const metrics = [
+        { key: 'cadence', name: '步频', unit: 'SPM', format: v => v },
+        { key: 'verticalOscillation', name: '垂直振幅', unit: 'cm', format: v => v.toFixed(1) },
+        { key: 'groundContact', name: '触地时间', unit: 'ms', format: v => Math.round(v) },
+        { key: 'strideLength', name: '步幅', unit: 'm', format: v => v.toFixed(2) },
+        { key: 'pace', name: '配速', unit: '/km', format: v => `${Math.floor(v)}'${Math.round((v % 1) * 60)}"` },
+        { key: 'heartRate', name: '平均心率', unit: 'bpm', format: v => Math.round(v) }
+      ];
+
+      for (const m of metrics) {
+        if (data[m.key] !== undefined) {
+          const std = STANDARDS[m.key];
+          const zone = getZone(m.key, data[m.key]);
+          const position = getPosition(m.key, data[m.key]);
+          const info = METRIC_INFO[m.key];
+
+          let boundariesHtml = '';
+          if (std.boundaries) {
+            for (const b of std.boundaries) {
+              const range = std.max - std.min;
+              let bPos = std.reverse 
+                ? ((std.max - b) / range) * 100 
+                : ((b - std.min) / range) * 100;
+              boundariesHtml += `<div class="gauge-boundary" style="left: ${bPos}%" data-value="${formatBoundary(m.key, b)}"></div>`;
+            }
+          }
+
+          html += `
+            <div class="gauge-item">
+              <div class="gauge-header">
+                <div class="gauge-name-wrapper">
+                  <span class="gauge-name" title="点击查看指标说明">${m.name}</span>
+                  <div class="tooltip">
+                    <h4>${info.title}</h4>
+                    <p>${info.desc}</p>
+                    <ul>
+                      ${info.zones.map(z => `<li>${z}</li>`).join('')}
+                    </ul>
+                  </div>
+                </div>
+                <span class="gauge-value">${m.format(data[m.key])}<span class="gauge-unit">${m.unit}</span></span>
+              </div>
+              <div class="gauge-bar">
+                <div class="gauge-segment zone-bad"></div>
+                <div class="gauge-segment zone-low"></div>
+                <div class="gauge-segment zone-good"></div>
+                <div class="gauge-segment zone-best"></div>
+                ${boundariesHtml}
+                <div class="gauge-marker" style="left: ${position}%"></div>
+              </div>
+              <div class="gauge-labels">
+                ${std.zones.map(z => `<span>${z.label}</span>`).join('')}
+              </div>
+              <div class="gauge-result ${zone.class}">${zone.label}</div>
+            </div>
+          `;
+        }
+      }
+
+      html += '</div>';
+
+      // 参考文档
+      html += `
+        <div class="reference-doc">
+          <div class="reference-doc-info">
+            <h4>📋 女性跑步数据标准区间参考表</h4>
+            <p>完整的身高160-170cm、20-30岁女性跑步数据标准区间，包含各等级详细说明</p>
+          </div>
+          <a href="standards.html" target="_blank">
+            查看参考文档 →
+          </a>
+        </div>
+      `;
+
+      html += '</div>';
+
+      // 训练建议
+      const suggestions = [];
+      const priorityMap = {
+        'cadence': { priority: 1, level: data.cadence < 165 ? 'low' : (data.cadence < 175 ? 'medium' : 'good') },
+        'verticalOscillation': { priority: 2, level: data.verticalOscillation > 9 ? 'high' : (data.verticalOscillation > 7 ? 'medium' : 'low') },
+        'groundContact': { priority: 3, level: data.groundContact > 250 ? 'long' : (data.groundContact > 230 ? 'medium' : 'short') },
+        'pace': { priority: 4, level: data.pace > 7 ? 'slow' : (data.pace > 6 ? 'medium' : 'fast') },
+        'strideLength': { priority: 5, level: data.strideLength < 0.8 ? 'short' : (data.strideLength < 1.0 ? 'medium' : 'long') }
+      };
+
+      for (const [key, info] of Object.entries(priorityMap)) {
+        if (data[key] !== undefined && (info.level === 'low' || info.level === 'high' || info.level === 'long' || info.level === 'short' || info.level === 'slow')) {
+          const sugg = getSuggestion(key, info.level);
+          if (sugg) {
+            suggestions.push({ priority: info.priority, target: sugg.target, example: sugg.example, encourage: sugg.encourage });
+          }
+        }
+      }
+
+      suggestions.sort((a, b) => a.priority - b.priority);
+      const top3 = suggestions.slice(0, 3);
+
+      if (top3.length > 0) {
+        html += '<div class="result-card"><h2>💪 训练建议</h2></div>';
+        
+        top3.forEach((s, i) => {
+          const priorityClass = i === 0 ? '' : (i === 1 ? 'p2' : 'p3');
+          html += `
+            <div class="suggestion-card">
+              <div class="suggestion-header">
+                <span class="suggestion-priority ${priorityClass}">${i + 1}</span>
+                <span class="suggestion-title">${s.target}</span>
+              </div>
+              <div class="suggestion-content">
+                <div class="suggestion-section">
+                  <div class="suggestion-section-title">📋 怎么做</div>
+                  <div class="suggestion-section-text">${s.example}</div>
+                </div>
+                <div class="suggestion-section">
+                  <div class="suggestion-encourage">✨ ${s.encourage}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        html += `
+          <div class="result-card">
+            <h2>💪 训练建议</h2>
+            <div class="no-data">
+              <div class="no-data-icon">🎉</div>
+              <p>数据表现很棒！继续保持当前训练节奏</p>
+            </div>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    // 分析数据
+    function analyzeData() {
+      const input = document.getElementById('inputData').value.trim();
+      const resultsEl = document.getElementById('results');
+      const btn = document.getElementById('analyzeBtn');
+
+      if (!input) {
+        alert('请输入跑步数据');
+        return;
+      }
+
+      btn.textContent = '分析中...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        const data = parseData(input);
+        
+        if (Object.keys(data).length === 0) {
+          resultsEl.innerHTML = `
+            <div class="result-card">
+              <div class="no-data">
+                <div class="no-data-icon">🔍</div>
+                <p>未识别到跑步数据，请检查格式<br>参考下方示例输入</p>
+              </div>
+            </div>
+          `;
+          resultsEl.classList.add('visible');
+          btn.textContent = '开始分析';
+          btn.disabled = false;
+          return;
+        }
+
+        resultsEl.innerHTML = buildResultsHtml(data);
+        resultsEl.classList.add('visible');
+        resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // 保存到 sessionStorage
+        saveAnalysis(input, data);
+
+        btn.textContent = '开始分析';
+        btn.disabled = false;
+      }, 300);
+    }
+
+    // 页面加载时恢复分析结果
+    document.addEventListener('DOMContentLoaded', restoreAnalysis);
+
+    document.getElementById('inputData').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && e.ctrlKey) {
+        analyzeData();
+      }
+    });
+    
+    // Tooltip 点击/悬停切换
+    document.addEventListener('click', function(e) {
+      const wrapper = e.target.closest('.gauge-name-wrapper');
+      const tooltip = wrapper ? wrapper.querySelector('.tooltip') : null;
+      
+      // 关闭其他tooltip
+      document.querySelectorAll('.tooltip.active').forEach(t => {
+        if (t !== tooltip) t.classList.remove('active');
+      });
+      
+      // 切换当前tooltip
+      if (tooltip) {
+        tooltip.classList.toggle('active');
+      }
+    });
+    
+    // 点击其他地方关闭tooltip
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.gauge-name-wrapper')) {
+        document.querySelectorAll('.tooltip.active').forEach(t => {
+          t.classList.remove('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
